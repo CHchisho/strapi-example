@@ -1,0 +1,36 @@
+{
+  "kind": "singleType",
+  "collectionName": "store_infos",
+  "info": {
+    "singularName": "store-info",
+    "pluralName": "store-infos",
+    "displayName": "Store info",
+    "description": "Company contact details and opening hours"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "companyName": {
+      "type": "string",
+      "required": true
+    },
+    "address": {
+      "type": "text",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "openingHours": {
+      "type": "text"
+    },
+    "mapUrl": {
+      "type": "string"
+    }
+  }
+}
