@@ -22,9 +22,9 @@ export default async function ProductPage({params}: {params: Promise<Params>}) {
   if (!product) {
     return (
       <main className="mx-auto w-full max-w-5xl px-6 py-10">
-        <h1 className="text-xl font-semibold">Product not found</h1>
+        <h1 className="text-xl font-semibold">Tuotetta ei löytynyt</h1>
         <Link href="/products" className="mt-4 inline-block text-sm underline">
-          Back to products
+          Takaisin listaan
         </Link>
       </main>
     );
@@ -33,7 +33,7 @@ export default async function ProductPage({params}: {params: Promise<Params>}) {
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-10">
       <Link href="/products" className="text-sm text-zinc-700 hover:text-black">
-        ← Back
+        ← Takaisin
       </Link>
       <div className="mt-5 rounded-2xl border border-black/10 bg-white p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -43,7 +43,7 @@ export default async function ProductPage({params}: {params: Promise<Params>}) {
             </h1>
             <div className="mt-2 text-sm text-zinc-600">
               {product.condition} ·{' '}
-              {product.inStock ? 'In stock' : 'Out of stock'}
+              {product.inStock ? 'Saatavilla' : 'Loppu'}
             </div>
           </div>
           <div className="text-lg font-semibold">

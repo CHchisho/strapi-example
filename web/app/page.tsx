@@ -29,80 +29,93 @@ export default async function Home() {
     : undefined;
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-10">
-      <section className="rounded-2xl border border-black/10 bg-white p-8">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Typewriters for people who love mechanics
+    <main className="mx-auto w-full max-w-5xl px-6 py-6">
+      {/* Hero block */}
+      <section className="border border-black bg-zinc-300 p-6">
+        <h1 className="text-xl font-semibold tracking-tight text-black">
+          Kirjoituskonekauppa, Pärnänen &amp; Pojat
         </h1>
-        <p className="mt-3 max-w-2xl text-zinc-700">
-          Demo storefront powered by Strapi. Products and pages are managed in
-          Strapi and rendered here with Next.js.
-        </p>
-
-        {store ? (
-          <div className="mt-6 grid gap-2 text-sm text-zinc-700 sm:grid-cols-2">
-            <div>
-              <div className="font-medium text-zinc-900">Address</div>
-              <div className="whitespace-pre-line">{store.address}</div>
-            </div>
-            <div>
-              <div className="font-medium text-zinc-900">Contact</div>
-              <div>
-                {store.phone ? <div>{store.phone}</div> : null}
-                {store.email ? <div>{store.email}</div> : null}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <p className="mt-6 text-sm text-zinc-600">
-            Store info not found yet.
+        <div className="mt-4 border border-black bg-zinc-200 p-6">
+          <p className="whitespace-pre-line text-sm text-black">
+            Tervetuloa Kirjoituskonekauppaan – paikkaan, jossa perinteinen
+            kirjoittaminen herää eloon!
+            {'\n\n'}
+            Olemme erikoistuneet kirjoituskoneiden huoltoon, myyntiin ja
+            entisöintiin, ja meiltä löydät sekä huolella kunnostetut klassikot
+            että asiantuntevan palvelun.
           </p>
-        )}
-
-        <div className="mt-8 flex gap-3">
-          <Link
-            href="/products"
-            className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
-          >
-            Browse products
-          </Link>
-          <a
-            href={`${process.env.NEXT_PUBLIC_STRAPI_URL ?? ''}/admin`}
-            className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium hover:bg-zinc-50"
-          >
-            Open Strapi admin
-          </a>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href="/palvelut"
+              className="border border-black bg-white px-4 py-2 text-sm text-black hover:bg-zinc-50"
+            >
+              Palvelut
+            </Link>
+            <Link
+              href="/products"
+              className="border border-black bg-white px-4 py-2 text-sm text-black hover:bg-zinc-50"
+            >
+              Myynti
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="mt-10">
-        <div className="flex items-end justify-between">
-          <h2 className="text-xl font-semibold tracking-tight">Latest items</h2>
-          <Link
-            href="/products"
-            className="text-sm text-zinc-700 hover:text-black"
-          >
-            View all →
-          </Link>
+      {/* Services strip with 3 cards inside */}
+      <section className="mt-6 border border-black bg-zinc-300 p-6">
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            { href: '/palvelut#huolto', title: 'Huolto' },
+            { href: '/palvelut#myynti', title: 'Myynti' },
+            { href: '/palvelut#entisointi', title: 'Entisöinti' },
+          ].map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="border border-black bg-white p-6 text-black hover:bg-zinc-50"
+            >
+              <div className="text-sm font-semibold">{c.title}</div>
+            </Link>
+          ))}
         </div>
+      </section>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {productsRes.data.map((p) => {
+      {/* Perinteitä + yhteystiedot */}
+      <section className="mt-6 border border-black bg-zinc-300 p-6">
+        <div className="text-sm font-semibold text-black">
+          Perinteitä ja laatua jo vuodesta 1957
+        </div>
+        <div className="mt-3 border border-black bg-zinc-200 p-6 text-sm text-black">
+          <div className="whitespace-pre-line">
+            📍 Osoite: {store?.address ?? 'Jääkärinkatu 9\n00150 Helsinki'}
+          </div>
+          <div className="mt-2">
+            📞 Puhelin: {store?.phone ?? '09 323431267'}
+          </div>
+          <div className="mt-1">
+            ✉️ Sähköposti: {store?.email ?? 'info@kirjoituskonekauppa.fi'}
+          </div>
+        </div>
+      </section>
+
+      {/* Optional: products row (kept simple) */}
+      <section className="mt-6 border border-black bg-zinc-300 p-6">
+        <div className="text-sm font-semibold text-black">
+          Myytävät kirjoituskoneet
+        </div>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {productsRes.data.slice(0, 3).map((p) => {
             const attrs = getEntityAttributes(p);
             if (!attrs.slug) return null;
             return (
               <Link
                 key={p.id}
                 href={`/products/${attrs.slug}`}
-                className="rounded-xl border border-black/10 bg-white p-4 hover:border-black/20"
+                className="border border-black bg-white p-6 text-black hover:bg-zinc-50"
               >
-                <div className="text-sm font-medium">{attrs.name}</div>
-                <div className="mt-1 text-sm text-zinc-600">
-                  {attrs.condition} · {Number(attrs.price).toFixed(0)}{' '}
-                  {attrs.currency}
-                </div>
-                <div className="mt-3 text-xs text-zinc-500">
-                  {attrs.inStock ? 'In stock' : 'Out of stock'}
+                <div className="text-sm font-semibold">{attrs.name}</div>
+                <div className="mt-2 text-sm">
+                  {Number(attrs.price).toFixed(0)} {attrs.currency}
                 </div>
               </Link>
             );

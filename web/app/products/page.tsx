@@ -17,9 +17,11 @@ export default async function ProductsPage() {
 
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Products</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        Myytävät kirjoituskoneet
+      </h1>
       <p className="mt-2 text-sm text-zinc-700">
-        Data is fetched from Strapi REST API.
+        Valikoimamme huolletuista ja toimintakuntoisista kirjoituskoneista.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,7 +41,7 @@ export default async function ProductsPage() {
                 </div>
               </div>
               <div className="mt-2 text-xs text-zinc-600">
-                {attrs.condition} · {attrs.inStock ? 'In stock' : 'Out of stock'}
+                {attrs.condition} · {attrs.inStock ? 'Saatavilla' : 'Loppu'}
               </div>
               {attrs.description ? (
                 <div className="mt-3 line-clamp-3 text-sm text-zinc-700">

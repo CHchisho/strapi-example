@@ -74,3 +74,12 @@ export type StoreInfo = {
   mapUrl?: string | null;
 };
 
+export type ServiceItem = {
+  title: string;
+  slug: string;
+  serviceType: 'huolto' | 'entisointi';
+  excerpt?: string | null;
+  content?: string | null;
+  price?: string | null;
+};
+

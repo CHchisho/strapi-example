@@ -25,15 +25,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fi"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-950">
+      <body className="min-h-full flex flex-col bg-zinc-100 text-zinc-950">
         <SiteHeader />
         {children}
-        <footer className="mt-auto border-t border-black/10 bg-white">
-          <div className="mx-auto w-full max-w-5xl px-6 py-6 text-sm text-zinc-600">
-            Demo project
+        <footer className="mt-auto border-t border-black bg-zinc-300">
+          <div className="mx-auto w-full max-w-5xl px-6 py-4 text-sm text-black">
+            Footer / Yhteystiedot
           </div>
         </footer>
       </body>

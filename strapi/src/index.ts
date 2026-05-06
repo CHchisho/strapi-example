@@ -67,6 +67,8 @@ export default {
       'api::page.page.find',
       'api::page.page.findOne',
       'api::store-info.store-info.find',
+      'api::service-item.service-item.find',
+      'api::service-item.service-item.findOne',
     ]);
 
     const existingProducts = await strapi.entityService.findMany('api::product.product', {
